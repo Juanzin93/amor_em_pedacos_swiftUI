@@ -1,0 +1,495 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		E584A1FD2DE8EF2B0091C14C /* amor_em_pedacosApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584A1FC2DE8EF2B0091C14C /* amor_em_pedacosApp.swift */; };
+		E584A1FF2DE8EF2B0091C14C /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584A1FE2DE8EF2B0091C14C /* Persistence.swift */; };
+		E584A2022DE8EF2B0091C14C /* amor_em_pedacos.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = E584A2002DE8EF2B0091C14C /* amor_em_pedacos.xcdatamodeld */; };
+		E584A2042DE8EF2B0091C14C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584A2032DE8EF2B0091C14C /* ContentView.swift */; };
+		E584A2062DE8EF2E0091C14C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E584A2052DE8EF2E0091C14C /* Assets.xcassets */; };
+		E584A20A2DE8EF2E0091C14C /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E584A2092DE8EF2E0091C14C /* Preview Assets.xcassets */; };
+		E584A2122DE8F3270091C14C /* SQLite in Frameworks */ = {isa = PBXBuildFile; productRef = E584A2112DE8F3270091C14C /* SQLite */; };
+		E584A2142DE90DF70091C14C /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584A2132DE90DF70091C14C /* LoginView.swift */; };
+		E584A2162DE90E300091C14C /* LoggedInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584A2152DE90E300091C14C /* LoggedInView.swift */; };
+		E584A2182DE916D50091C14C /* ProductListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584A2172DE916D50091C14C /* ProductListView.swift */; };
+		E584A21C2DE91AF50091C14C /* AdminPanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584A21B2DE91AF50091C14C /* AdminPanelView.swift */; };
+		E584A21E2DE939B20091C14C /* ManageProductsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584A21D2DE939B20091C14C /* ManageProductsView.swift */; };
+		E584A2202DE939F20091C14C /* ManageUsersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584A21F2DE939F20091C14C /* ManageUsersView.swift */; };
+		E584A2222DE941680091C14C /* UserFormSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584A2212DE941680091C14C /* UserFormSection.swift */; };
+		E584A2242DE9418A0091C14C /* UserListSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584A2232DE9418A0091C14C /* UserListSection.swift */; };
+		E584A2262DEB60920091C14C /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584A2252DEB60920091C14C /* DashboardView.swift */; };
+		E584A2292DEB69960091C14C /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584A2282DEB69960091C14C /* Models.swift */; };
+		E584A22B2DEB69B10091C14C /* ViewModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584A22A2DEB69B10091C14C /* ViewModels.swift */; };
+		E584A22D2DEB69C20091C14C /* DatabaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584A22C2DEB69C20091C14C /* DatabaseManager.swift */; };
+		E584A22F2DECB6BE0091C14C /* AddRoleSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584A22E2DECB6BE0091C14C /* AddRoleSheetView.swift */; };
+		E584A2332DECCA370091C14C /* AddSectorSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584A2322DECCA370091C14C /* AddSectorSheetView.swift */; };
+		E584A2352DECD0EB0091C14C /* ProductFormSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584A2342DECD0EB0091C14C /* ProductFormSection.swift */; };
+		E584A2372DECD2D50091C14C /* AddDistributorSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584A2362DECD2D50091C14C /* AddDistributorSheetView.swift */; };
+		E584A2392DED31D90091C14C /* icon.icns in Resources */ = {isa = PBXBuildFile; fileRef = E584A2382DED31D90091C14C /* icon.icns */; };
+		E584A23B2DED35B20091C14C /* logo.png in Resources */ = {isa = PBXBuildFile; fileRef = E584A23A2DED35B20091C14C /* logo.png */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		E584A1F92DE8EF2B0091C14C /* amor_em_pedacos.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = amor_em_pedacos.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E584A1FC2DE8EF2B0091C14C /* amor_em_pedacosApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = amor_em_pedacosApp.swift; sourceTree = "<group>"; };
+		E584A1FE2DE8EF2B0091C14C /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
+		E584A2012DE8EF2B0091C14C /* amor_em_pedacos.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = amor_em_pedacos.xcdatamodel; sourceTree = "<group>"; };
+		E584A2032DE8EF2B0091C14C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		E584A2052DE8EF2E0091C14C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E584A2072DE8EF2E0091C14C /* amor_em_pedacos.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = amor_em_pedacos.entitlements; sourceTree = "<group>"; };
+		E584A2092DE8EF2E0091C14C /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		E584A2132DE90DF70091C14C /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LoginView.swift; path = amor_em_pedacos/Views/LoginView.swift; sourceTree = SOURCE_ROOT; };
+		E584A2152DE90E300091C14C /* LoggedInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoggedInView.swift; sourceTree = "<group>"; };
+		E584A2172DE916D50091C14C /* ProductListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductListView.swift; sourceTree = "<group>"; };
+		E584A21B2DE91AF50091C14C /* AdminPanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminPanelView.swift; sourceTree = "<group>"; };
+		E584A21D2DE939B20091C14C /* ManageProductsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManageProductsView.swift; sourceTree = "<group>"; };
+		E584A21F2DE939F20091C14C /* ManageUsersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManageUsersView.swift; sourceTree = "<group>"; };
+		E584A2212DE941680091C14C /* UserFormSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserFormSection.swift; sourceTree = "<group>"; };
+		E584A2232DE9418A0091C14C /* UserListSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserListSection.swift; sourceTree = "<group>"; };
+		E584A2252DEB60920091C14C /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		E584A2282DEB69960091C14C /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		E584A22A2DEB69B10091C14C /* ViewModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModels.swift; sourceTree = "<group>"; };
+		E584A22C2DEB69C20091C14C /* DatabaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseManager.swift; sourceTree = "<group>"; };
+		E584A22E2DECB6BE0091C14C /* AddRoleSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddRoleSheetView.swift; sourceTree = "<group>"; };
+		E584A2322DECCA370091C14C /* AddSectorSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddSectorSheetView.swift; sourceTree = "<group>"; };
+		E584A2342DECD0EB0091C14C /* ProductFormSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductFormSection.swift; sourceTree = "<group>"; };
+		E584A2362DECD2D50091C14C /* AddDistributorSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddDistributorSheetView.swift; sourceTree = "<group>"; };
+		E584A2382DED31D90091C14C /* icon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = icon.icns; path = Assets.xcassets/icon.icns; sourceTree = "<group>"; };
+		E584A23A2DED35B20091C14C /* logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = logo.png; path = "../../../Library/Developer/Xcode/Archives/2025-06-01/logo.png"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E584A1F62DE8EF2B0091C14C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E584A2122DE8F3270091C14C /* SQLite in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		E584A1F02DE8EF2B0091C14C = {
+			isa = PBXGroup;
+			children = (
+				E584A1FB2DE8EF2B0091C14C /* amor_em_pedacos */,
+				E584A1FA2DE8EF2B0091C14C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E584A1FA2DE8EF2B0091C14C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E584A1F92DE8EF2B0091C14C /* amor_em_pedacos.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E584A1FB2DE8EF2B0091C14C /* amor_em_pedacos */ = {
+			isa = PBXGroup;
+			children = (
+				E584A2272DEB69610091C14C /* Views */,
+				E584A1FC2DE8EF2B0091C14C /* amor_em_pedacosApp.swift */,
+				E584A2282DEB69960091C14C /* Models.swift */,
+				E584A22A2DEB69B10091C14C /* ViewModels.swift */,
+				E584A22C2DEB69C20091C14C /* DatabaseManager.swift */,
+				E584A1FE2DE8EF2B0091C14C /* Persistence.swift */,
+				E584A2052DE8EF2E0091C14C /* Assets.xcassets */,
+				E584A2382DED31D90091C14C /* icon.icns */,
+				E584A23A2DED35B20091C14C /* logo.png */,
+				E584A2072DE8EF2E0091C14C /* amor_em_pedacos.entitlements */,
+				E584A2002DE8EF2B0091C14C /* amor_em_pedacos.xcdatamodeld */,
+				E584A2082DE8EF2E0091C14C /* Preview Content */,
+			);
+			path = amor_em_pedacos;
+			sourceTree = "<group>";
+		};
+		E584A2082DE8EF2E0091C14C /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				E584A2092DE8EF2E0091C14C /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		E584A2272DEB69610091C14C /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				E584A2132DE90DF70091C14C /* LoginView.swift */,
+				E584A2172DE916D50091C14C /* ProductListView.swift */,
+				E584A2152DE90E300091C14C /* LoggedInView.swift */,
+				E584A2342DECD0EB0091C14C /* ProductFormSection.swift */,
+				E584A2252DEB60920091C14C /* DashboardView.swift */,
+				E584A2212DE941680091C14C /* UserFormSection.swift */,
+				E584A21F2DE939F20091C14C /* ManageUsersView.swift */,
+				E584A21D2DE939B20091C14C /* ManageProductsView.swift */,
+				E584A2362DECD2D50091C14C /* AddDistributorSheetView.swift */,
+				E584A22E2DECB6BE0091C14C /* AddRoleSheetView.swift */,
+				E584A2322DECCA370091C14C /* AddSectorSheetView.swift */,
+				E584A2232DE9418A0091C14C /* UserListSection.swift */,
+				E584A2032DE8EF2B0091C14C /* ContentView.swift */,
+				E584A21B2DE91AF50091C14C /* AdminPanelView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E584A1F82DE8EF2B0091C14C /* amor_em_pedacos */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E584A20D2DE8EF2E0091C14C /* Build configuration list for PBXNativeTarget "amor_em_pedacos" */;
+			buildPhases = (
+				E584A1F52DE8EF2B0091C14C /* Sources */,
+				E584A1F62DE8EF2B0091C14C /* Frameworks */,
+				E584A1F72DE8EF2B0091C14C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = amor_em_pedacos;
+			packageProductDependencies = (
+				E584A2112DE8F3270091C14C /* SQLite */,
+			);
+			productName = amor_em_pedacos;
+			productReference = E584A1F92DE8EF2B0091C14C /* amor_em_pedacos.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E584A1F12DE8EF2B0091C14C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1420;
+				LastUpgradeCheck = 1420;
+				TargetAttributes = {
+					E584A1F82DE8EF2B0091C14C = {
+						CreatedOnToolsVersion = 14.2;
+					};
+				};
+			};
+			buildConfigurationList = E584A1F42DE8EF2B0091C14C /* Build configuration list for PBXProject "amor_em_pedacos" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = E584A1F02DE8EF2B0091C14C;
+			packageReferences = (
+				E584A2102DE8F3270091C14C /* XCRemoteSwiftPackageReference "SQLite" */,
+			);
+			productRefGroup = E584A1FA2DE8EF2B0091C14C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E584A1F82DE8EF2B0091C14C /* amor_em_pedacos */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E584A1F72DE8EF2B0091C14C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E584A23B2DED35B20091C14C /* logo.png in Resources */,
+				E584A20A2DE8EF2E0091C14C /* Preview Assets.xcassets in Resources */,
+				E584A2062DE8EF2E0091C14C /* Assets.xcassets in Resources */,
+				E584A2392DED31D90091C14C /* icon.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E584A1F52DE8EF2B0091C14C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E584A22D2DEB69C20091C14C /* DatabaseManager.swift in Sources */,
+				E584A22F2DECB6BE0091C14C /* AddRoleSheetView.swift in Sources */,
+				E584A2022DE8EF2B0091C14C /* amor_em_pedacos.xcdatamodeld in Sources */,
+				E584A2162DE90E300091C14C /* LoggedInView.swift in Sources */,
+				E584A2182DE916D50091C14C /* ProductListView.swift in Sources */,
+				E584A21C2DE91AF50091C14C /* AdminPanelView.swift in Sources */,
+				E584A2242DE9418A0091C14C /* UserListSection.swift in Sources */,
+				E584A2202DE939F20091C14C /* ManageUsersView.swift in Sources */,
+				E584A2352DECD0EB0091C14C /* ProductFormSection.swift in Sources */,
+				E584A1FD2DE8EF2B0091C14C /* amor_em_pedacosApp.swift in Sources */,
+				E584A2222DE941680091C14C /* UserFormSection.swift in Sources */,
+				E584A21E2DE939B20091C14C /* ManageProductsView.swift in Sources */,
+				E584A2042DE8EF2B0091C14C /* ContentView.swift in Sources */,
+				E584A2142DE90DF70091C14C /* LoginView.swift in Sources */,
+				E584A2262DEB60920091C14C /* DashboardView.swift in Sources */,
+				E584A22B2DEB69B10091C14C /* ViewModels.swift in Sources */,
+				E584A2372DECD2D50091C14C /* AddDistributorSheetView.swift in Sources */,
+				E584A1FF2DE8EF2B0091C14C /* Persistence.swift in Sources */,
+				E584A2332DECCA370091C14C /* AddSectorSheetView.swift in Sources */,
+				E584A2292DEB69960091C14C /* Models.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		E584A20B2DE8EF2E0091C14C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		E584A20C2DE8EF2E0091C14C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		E584A20E2DE8EF2E0091C14C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = amor_em_pedacos/amor_em_pedacos.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"amor_em_pedacos/Preview Content\"";
+				DEVELOPMENT_TEAM = JBD3JVDP22;
+				"ENABLE_HARDENED_RUNTIME[sdk=macosx*]" = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 12.7;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "test.amor-em-pedacos";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E584A20F2DE8EF2E0091C14C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = amor_em_pedacos/amor_em_pedacos.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"amor_em_pedacos/Preview Content\"";
+				DEVELOPMENT_TEAM = JBD3JVDP22;
+				"ENABLE_HARDENED_RUNTIME[sdk=macosx*]" = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 12.7;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "test.amor-em-pedacos";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E584A1F42DE8EF2B0091C14C /* Build configuration list for PBXProject "amor_em_pedacos" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E584A20B2DE8EF2E0091C14C /* Debug */,
+				E584A20C2DE8EF2E0091C14C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E584A20D2DE8EF2E0091C14C /* Build configuration list for PBXNativeTarget "amor_em_pedacos" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E584A20E2DE8EF2E0091C14C /* Debug */,
+				E584A20F2DE8EF2E0091C14C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		E584A2102DE8F3270091C14C /* XCRemoteSwiftPackageReference "SQLite" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/stephencelis/SQLite.swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.9.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E584A2112DE8F3270091C14C /* SQLite */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E584A2102DE8F3270091C14C /* XCRemoteSwiftPackageReference "SQLite" */;
+			productName = SQLite;
+		};
+/* End XCSwiftPackageProductDependency section */
+
+/* Begin XCVersionGroup section */
+		E584A2002DE8EF2B0091C14C /* amor_em_pedacos.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				E584A2012DE8EF2B0091C14C /* amor_em_pedacos.xcdatamodel */,
+			);
+			currentVersion = E584A2012DE8EF2B0091C14C /* amor_em_pedacos.xcdatamodel */;
+			path = amor_em_pedacos.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
+	};
+	rootObject = E584A1F12DE8EF2B0091C14C /* Project object */;
+}

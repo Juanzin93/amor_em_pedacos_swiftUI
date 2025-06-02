@@ -1,0 +1,36 @@
+import Foundation
+
+struct User: Identifiable, Hashable {
+    var id: Int64
+    var firstName: String
+    var lastName: String
+    var username: String
+    var password: String
+    var role: String
+    var sector: String
+    var salary: Double
+}
+
+struct Product: Identifiable, Hashable {
+    let id: Int64
+    var name: String
+    var amount: Int
+    var price: Double
+    var distributor: String
+    var sector: String
+}
+
+struct Role: Identifiable {
+    let id: Int64
+    var name: String
+}
+
+struct Distributor: Identifiable {
+    let id: Int64
+    var name: String
+}
+
+struct Sector: Identifiable {
+    let id: Int64
+    var name: String
+}
