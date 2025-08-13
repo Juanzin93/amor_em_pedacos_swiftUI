@@ -32,6 +32,7 @@
 		E584A2372DECD2D50091C14C /* AddDistributorSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E584A2362DECD2D50091C14C /* AddDistributorSheetView.swift */; };
 		E584A2392DED31D90091C14C /* icon.icns in Resources */ = {isa = PBXBuildFile; fileRef = E584A2382DED31D90091C14C /* icon.icns */; };
 		E584A23B2DED35B20091C14C /* logo.png in Resources */ = {isa = PBXBuildFile; fileRef = E584A23A2DED35B20091C14C /* logo.png */; };
+		E584A23D2DEFCAD10091C14C /* MyIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = E584A23C2DEFCAD10091C14C /* MyIcon.icns */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -61,6 +62,7 @@
 		E584A2362DECD2D50091C14C /* AddDistributorSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddDistributorSheetView.swift; sourceTree = "<group>"; };
 		E584A2382DED31D90091C14C /* icon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = icon.icns; path = Assets.xcassets/icon.icns; sourceTree = "<group>"; };
 		E584A23A2DED35B20091C14C /* logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = logo.png; path = "../../../Library/Developer/Xcode/Archives/2025-06-01/logo.png"; sourceTree = "<group>"; };
+		E584A23C2DEFCAD10091C14C /* MyIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = MyIcon.icns; path = ../../../Downloads/MyIcon.icns; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -102,6 +104,7 @@
 				E584A1FE2DE8EF2B0091C14C /* Persistence.swift */,
 				E584A2052DE8EF2E0091C14C /* Assets.xcassets */,
 				E584A2382DED31D90091C14C /* icon.icns */,
+				E584A23C2DEFCAD10091C14C /* MyIcon.icns */,
 				E584A23A2DED35B20091C14C /* logo.png */,
 				E584A2072DE8EF2E0091C14C /* amor_em_pedacos.entitlements */,
 				E584A2002DE8EF2B0091C14C /* amor_em_pedacos.xcdatamodeld */,
@@ -207,6 +210,7 @@
 				E584A20A2DE8EF2E0091C14C /* Preview Assets.xcassets in Resources */,
 				E584A2062DE8EF2E0091C14C /* Assets.xcassets in Resources */,
 				E584A2392DED31D90091C14C /* icon.icns in Resources */,
+				E584A23D2DEFCAD10091C14C /* MyIcon.icns in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -372,6 +376,7 @@
 				"ENABLE_HARDENED_RUNTIME[sdk=macosx*]" = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -411,6 +416,7 @@
 				"ENABLE_HARDENED_RUNTIME[sdk=macosx*]" = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;

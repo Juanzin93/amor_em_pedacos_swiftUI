@@ -5,12 +5,15 @@ class DatabaseManager {
     static let shared = DatabaseManager()
     private var db: Connection!
 
+    //tables
     private let users = Table("users")
     private let products = Table("products")
     private let roles = Table("roles")
     private let sectors = Table("sectors")
     private let distributors = Table("distributors")
-
+    private let changeLogs = Table("change_logs")
+    
+    //users
     private let id = Expression<Int64>("id")
     private let firstName = Expression<String>("firstName")
     private let lastName = Expression<String>("lastName")
@@ -19,11 +22,18 @@ class DatabaseManager {
     private let role = Expression<String>("role")
     private let sector = Expression<String>("sector")
     private let salary = Expression<Double>("salary")
-
+    
+    //products
     private let name = Expression<String>("name")
     private let amount = Expression<Int>("amount")
     private let distributor = Expression<String>("distributor")
     private let price = Expression<Double>("price")
+    
+    //logs
+    private let productName = Expression<String>("product")
+    private let oldAmount = Expression<Int>("oldAmount")
+    private let newAmount = Expression<Int>("newAmount")
+    private let timestamp = Expression<Date>("timestamp")
 
     private init() {
         do {
@@ -50,6 +60,15 @@ class DatabaseManager {
                 t.column(price)
             })
             
+            try db.run(changeLogs.create(ifNotExists: true) { t in
+                    t.column(id, primaryKey: .autoincrement)
+                    t.column(username)
+                    t.column(productName)
+                    t.column(oldAmount)
+                    t.column(newAmount)
+                    t.column(timestamp, defaultValue: Date())
+            })
+            
             try db.run(roles.create(ifNotExists: true) { t in
                 t.column(id, primaryKey: true)
                 t.column(name, unique: true)
@@ -64,11 +83,48 @@ class DatabaseManager {
                 t.column(id, primaryKey: true)
                 t.column(name, unique: true)
             })
+            
+            insertDefaultAdminUserIfNeeded()
 
         } catch {
             print("Database init failed: \(error)")
         }
     }
+    
+    private func insertDefaultAdminUserIfNeeded() {
+        guard let db = db else { return }
+
+        let usersTable = Table("users")
+        let count = try? db.scalar(usersTable.count)
+        
+        if count == 0 {
+            let firstName = Expression<String>("firstName")
+            let lastName = Expression<String>("lastName")
+            let username = Expression<String>("username")
+            let password = Expression<String>("password")
+            let role = Expression<String>("role")
+            let sector = Expression<String>("sector")
+            let salary = Expression<String>("salary")
+
+            let insert = usersTable.insert(
+                firstName <- "Admin",
+                lastName <- "User",
+                username <- "admin",
+                password <- "admin123", // you may want to hash this
+                role <- "Admin",
+                sector <- "Management",
+                salary <- "0"
+            )
+
+            do {
+                try db.run(insert)
+                print("Default admin user inserted.")
+            } catch {
+                print("Failed to insert default admin user: \(error)")
+            }
+        }
+    }
+
 
     // MARK: - User Methods
 
@@ -95,7 +151,6 @@ class DatabaseManager {
     func createUser(_ user: User) {
         do {
             try db.run(users.insert(
-                id <- user.id,
                 firstName <- user.firstName,
                 lastName <- user.lastName,
                 username <- user.username,
@@ -181,6 +236,17 @@ class DatabaseManager {
                 distributor <- product.distributor,
                 sector <- product.sector,
                 price <- product.price
+            ))
+        } catch {
+            print("Update product failed: \(error)")
+        }
+    }
+    
+    func updateProductAmount(_ product: Product) {
+        let productRow = products.filter(id == product.id)
+        do {
+            try db.run(productRow.update(
+                amount <- product.amount
             ))
         } catch {
             print("Update product failed: \(error)")
@@ -357,6 +423,45 @@ class DatabaseManager {
             print("Failed to insert distributor: \(error)")
         }
     }
+    
+    //MARK: - LOG METHODS
 
+    func insertChangeLog(user: User, product: Product, oldValue: Int, newValue: Int) {
+        do {
+            let insert = changeLogs.insert(
+                username <- "\(user.firstName) \(user.lastName)",
+                productName <- product.name,
+                oldAmount <- oldValue,
+                newAmount <- newValue,
+                timestamp <- Date()
+            )
+            
+            try db.run(insert)
+            print("Logged change: \(user.firstName) \(user.lastName) changed \(product.name) from \(oldAmount) to \(newAmount)")
+            
+        } catch {
+            print("Failed to log change: \(error)")
+        }
+    }
+
+    func fetchChangeLogs() -> [ChangeLog] {
+        do {
+            return try db.prepare(changeLogs.order(timestamp.desc)).map {
+                ChangeLog(
+                    id: $0[id],
+                    user: $0[username],
+                    product: $0[productName],
+                    oldAmount: $0[oldAmount],
+                    newAmount: $0[newAmount],
+                    timestamp: $0[timestamp]
+                )
+            }
+        } catch {
+            print("Fetch change logs failed: \(error)")
+            return []
+        }
+    }
     
 }
+
+    

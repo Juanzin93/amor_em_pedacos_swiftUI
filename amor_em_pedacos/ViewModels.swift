@@ -103,3 +103,4 @@ class ReferenceDataViewModel: ObservableObject {
         distributors = DatabaseManager.shared.getAllDistributors()
     }
 }
+

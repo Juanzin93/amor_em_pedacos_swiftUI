@@ -18,6 +18,7 @@ struct Product: Identifiable, Hashable {
     var price: Double
     var distributor: String
     var sector: String
+    var sectors: [String]
 }
 
 struct Role: Identifiable {
@@ -33,4 +34,13 @@ struct Distributor: Identifiable {
 struct Sector: Identifiable {
     let id: Int64
     var name: String
+}
+
+struct ChangeLog: Identifiable {
+    let id: Int64
+    let user: String
+    let product: String
+    let oldAmount: Int
+    let newAmount: Int
+    let timestamp: Date
 }

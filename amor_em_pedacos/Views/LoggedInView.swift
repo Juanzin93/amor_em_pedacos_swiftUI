@@ -2,6 +2,7 @@ import SwiftUI
 
 struct LoggedInView: View {
     @Binding var isDarkMode: Bool
+    let user: User
     var onLogout: () -> Void
     
     var body: some View {
@@ -22,7 +23,7 @@ struct LoggedInView: View {
                     .buttonStyle(PlainButtonStyle())
                     .padding(.horizontal)
                     
-                    NavigationLink(destination: DashboardView()) {
+                    NavigationLink(destination: DashboardView(user: user)) {
                         Text("Dashboard")
                             .font(.headline)
                             .padding(6)
@@ -33,7 +34,7 @@ struct LoggedInView: View {
                     .buttonStyle(PlainButtonStyle())
                     .padding(.horizontal)
                     
-                    NavigationLink(destination: ProductListView()) {
+                    NavigationLink(destination: ProductListView(isDarkMode: $isDarkMode, user: user)) {
                         Text("Inventory List")
                             .font(.headline)
                             .padding(6)
@@ -43,18 +44,18 @@ struct LoggedInView: View {
                     }
                     .buttonStyle(PlainButtonStyle())
                     .padding(.horizontal)
-                    
-                    NavigationLink(destination: AdminPanelView())  {
-                        Text("Admin Panel")
-                            .font(.headline)
-                            .padding(6)
-                            .background(Color.pink)
-                            .foregroundColor(.white)
-                            .cornerRadius(8)
+                    if (user.role == "Admin") {
+                        NavigationLink(destination: AdminPanelView())  {
+                            Text("Admin Panel")
+                                .font(.headline)
+                                .padding(6)
+                                .background(Color.pink)
+                                .foregroundColor(.white)
+                                .cornerRadius(8)
+                        }
+                        .buttonStyle(PlainButtonStyle())
+                        .padding(.horizontal)
                     }
-                    .buttonStyle(PlainButtonStyle())
-                    .padding(.horizontal)
-                    
                     Spacer()
                     Spacer()
                     Spacer()
@@ -67,18 +68,10 @@ struct LoggedInView: View {
                 
                 
                 
-                Text("Welcome to the Dashboard")
-                    .font(.title)
+                DashboardView(user: user, showWelcomeOnAppear: true)
              
             }
+            .preferredColorScheme(isDarkMode ? .dark : .light)
         }
     }
 
-
-struct LoggedInView_Previews: PreviewProvider {
-    @State static var darkMode = false
-
-    static var previews: some View {
-        LoggedInView(isDarkMode: $darkMode, onLogout: {})
-    }
-}

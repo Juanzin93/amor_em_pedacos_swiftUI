@@ -9,6 +9,7 @@ struct ManageProductsView: View {
     @Binding var productList: [Product]
     @Binding var selectedProduct: Product?
     @Binding var productSearch: String
+    @State private var selectedProductSectors: [String] = []
     
     @State private var distributors: [String] = {
         var dbDistributors = DatabaseManager.shared.getAllDistributors() // Returns [String]
@@ -33,6 +34,14 @@ struct ManageProductsView: View {
         if productSearch.isEmpty { return productList }
         return productList.filter { $0.name.localizedCaseInsensitiveContains(productSearch) }
     }
+    
+    func toggleSector(_ sector: String) {
+        if let index = selectedProductSectors.firstIndex(of: sector) {
+            selectedProductSectors.remove(at: index)
+        } else {
+            selectedProductSectors.append(sector)
+        }
+    }
 
     var body: some View {
         VStack(alignment: .leading) {
@@ -54,15 +63,40 @@ struct ManageProductsView: View {
                                 selectedDistributor = "" // Reset so the user can select something else later
                             }
                         }
-                        Picker("Sector", selection: $selectedProductSector) {
-                            ForEach(sectors, id: \.self) { Text($0) }
-                        }
-                        .onChange(of: selectedProductSector) { newValue in
-                            if newValue == "Add New Sector" {
-                                showingAddSectorSheet = true
-                                selectedProductSector = "" // Reset so the user can select something else later
-                            }
-                        }
+                        // Multi-select sector picker
+                               VStack(alignment: .leading) {
+                                   Text("Sectors")
+                                       .font(.headline)
+                                   
+                                   // List of checkboxes
+                                   ForEach(sectors, id: \.self) { sector in
+                                       HStack {
+                                           Button(action: {
+                                               toggleSector(sector)
+                                           }) {
+                                               HStack {
+                                                   Image(systemName: selectedProductSectors.contains(sector) ? "checkmark.square" : "square")
+                                                   Text(sector)
+                                               }
+                                           }
+                                           .buttonStyle(PlainButtonStyle())
+                                       }
+                                   }
+                                   
+                                   // Add "Add New Sector" button
+                                   Button("Add New Sector") {
+                                       showingAddSectorSheet = true
+                                   }
+                                   .padding(.top, 4)
+                               }
+                               .padding()
+                               .sheet(isPresented: $showingAddSectorSheet) {
+                                   AddSectorSheetView { newSector in
+                                       DatabaseManager.shared.addSector(newSector)
+                                       sectors = DatabaseManager.shared.getAllSectors()
+                                       selectedProductSectors.append(newSector)
+                                   }
+                               }
                         TextField("Price", text: $price)
                     }
                     .textFieldStyle(RoundedBorderTextFieldStyle())
