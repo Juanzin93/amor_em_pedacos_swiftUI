@@ -9,7 +9,7 @@ struct ManageProductsView: View {
     @Binding var productList: [Product]
     @Binding var selectedProduct: Product?
     @Binding var productSearch: String
-    @State private var selectedProductSectors: [String] = []
+    @Binding var selectedProductSectors: [String]
     
     @State private var distributors: [String] = {
         var dbDistributors = DatabaseManager.shared.getAllDistributors() // Returns [String]
@@ -19,7 +19,6 @@ struct ManageProductsView: View {
     @State private var showingAddDistributorSheet = false
     @State private var sectors: [String] = {
         var dbSectors = DatabaseManager.shared.getAllSectors() // Returns [String]
-        dbSectors.append("Add New Sector")
         return dbSectors
     }()
     @State private var showingAddSectorSheet = false
@@ -112,14 +111,14 @@ struct ManageProductsView: View {
                 .sheet(isPresented: $showingAddDistributorSheet) {
                     AddDistributorSheetView { newDistributor in
                         DatabaseManager.shared.addDistributor(newDistributor)
-                        distributors = DatabaseManager.shared.getAllDistributors() + ["Add New Distributor"]
+                        distributors = DatabaseManager.shared.getAllDistributors()
                         selectedDistributor = newDistributor
                     }
                 }
                 .sheet(isPresented: $showingAddSectorSheet) {
                     AddSectorSheetView { newSector in
                         DatabaseManager.shared.addSector(newSector)
-                        sectors = DatabaseManager.shared.getAllSectors() + ["Add New Sector"]
+                        sectors = DatabaseManager.shared.getAllSectors()
                         selectedProductSector = newSector
                     }
                 }

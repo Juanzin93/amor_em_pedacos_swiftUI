@@ -28,6 +28,7 @@ struct AdminPanelView: View {
     @State private var productList: [Product] = []
     @State private var selectedProduct: Product?
     @State private var productSearch = ""
+    @State var selectedProductSectors: [String] = []
     
     @State private var showingAddRoleSheet = false
 
@@ -76,6 +77,7 @@ struct AdminPanelView: View {
                     productList: $productList,
                     selectedProduct: $selectedProduct,
                     productSearch: $productSearch,
+                    selectedProductSectors: $selectedProductSectors,
                     addProduct: addProduct,
                     editProduct: editProduct,
                     removeProduct: removeProduct,
@@ -148,27 +150,41 @@ struct AdminPanelView: View {
     // MARK: - Product CRUD Actions
     func addProduct() {
         guard let amountInt = Int(amount), let priceDouble = Double(price) else { return }
-        let newProduct = Product(id: Int64(), name: name, amount: amountInt, price: priceDouble, distributor: selectedDistributor, sector: selectedProductSector)
+
+        // Join selected sectors into a single string
+        let sectorsString = selectedProductSectors.joined(separator: ", ")
+
+        let newProduct = Product(
+            id: Int64(),
+            name: name,
+            amount: amountInt,
+            price: priceDouble,
+            distributor: selectedDistributor,
+            sector: sectorsString
+        )
+
         DatabaseManager.shared.createProduct(newProduct)
         productList = DatabaseManager.shared.fetchProducts()
         clearProductFields()
     }
 
     func editProduct() {
-        guard var selectedProduct = selectedProduct,
+        guard var product = selectedProduct,
               let amountInt = Int(amount),
               let priceDouble = Double(price) else { return }
 
-        selectedProduct.name = name
-        selectedProduct.amount = amountInt
-        selectedProduct.distributor = selectedDistributor
-        selectedProduct.sector = selectedProductSector
-        selectedProduct.price = priceDouble
+        let sectorsString = selectedProductSectors.joined(separator: ", ")
 
-        DatabaseManager.shared.updateProduct(selectedProduct)
+        product.name = name
+        product.amount = amountInt
+        product.price = priceDouble
+        product.distributor = selectedDistributor
+        product.sector = sectorsString
+
+        DatabaseManager.shared.updateProduct(product)
         productList = DatabaseManager.shared.fetchProducts()
     }
-
+    
     func removeProduct() {
         guard let selectedProduct = selectedProduct else { return }
         DatabaseManager.shared.deleteProduct(by: selectedProduct.id)
@@ -177,20 +193,43 @@ struct AdminPanelView: View {
     }
 
     func loadProduct(_ product: Product?) {
-        guard let product = product else { return clearProductFields() }
+        guard let product = product else {
+            clearProductFields()
+            return
+        }
+        
+        // Clear previous fields
+        clearProductFields()
+        
+        // Load product values
         name = product.name
         amount = String(product.amount)
         selectedDistributor = product.distributor
-        selectedProductSector = product.sector
+        
+        // Split the saved comma-separated sectors into array
+        selectedProductSectors = product.sector
+            .split(separator: ",")                       // Split by comma
+            .map { $0.trimmingCharacters(in: .whitespaces) } // Remove extra spaces
+        
+        // Price and selected product
         price = String(product.price)
         selectedProduct = product
     }
 
+
+    func toggleSector(_ sector: String) {
+        if let index = selectedProductSectors.firstIndex(of: sector) {
+            selectedProductSectors.remove(at: index)
+        } else {
+            selectedProductSectors.append(sector)
+        }
+    }
+    
     func clearProductFields() {
         name = ""
         amount = ""
         selectedDistributor = distributors.first ?? ""
-        selectedProductSector = sectors.first ?? ""
+        selectedProductSectors.removeAll()
         price = ""
         selectedProduct = nil
     }

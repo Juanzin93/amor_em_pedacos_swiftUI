@@ -27,6 +27,7 @@ class DatabaseManager {
     private let name = Expression<String>("name")
     private let amount = Expression<Int>("amount")
     private let distributor = Expression<String>("distributor")
+    private let productSectors = Expression<String>("sectors")
     private let price = Expression<Double>("price")
     
     //logs
@@ -219,7 +220,7 @@ class DatabaseManager {
                 name <- product.name,
                 amount <- product.amount,
                 distributor <- product.distributor,
-                sector <- product.sector,
+                productSectors <- product.sector,
                 price <- product.price
             ))
         } catch {

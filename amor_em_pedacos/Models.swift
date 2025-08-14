@@ -18,7 +18,6 @@ struct Product: Identifiable, Hashable {
     var price: Double
     var distributor: String
     var sector: String
-    var sectors: [String]
 }
 
 struct Role: Identifiable {
